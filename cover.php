@@ -104,9 +104,12 @@ else
 	$username=$_POST['uname'];
 	$password=$_POST['psw'];
 
-	$query = mysqli_query($conn,"select * from patient where password='$password' AND username='$username'");
+	$stmt = mysqli_prepare($conn, "select * from patient where password=? AND username=?");
+	mysqli_stmt_bind_param($stmt, "ss", $password, $username);
+	mysqli_stmt_execute($stmt);
+	$query = mysqli_stmt_get_result($stmt);
 	$rows = mysqli_fetch_assoc($query);
-	$num=mysqli_num_rows($query);
+	$num = mysqli_num_rows($query);
 	if ($num == 1) {
 		$_SESSION['username']=$rows['username'];
 		$_SESSION['user']=$rows['name'];
